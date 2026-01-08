@@ -21,8 +21,12 @@ from MusikVcg.helpers.channelmusic import get_chat_id
 from MusikVcg.services.callsmusic.callsmusic import remove
 
 
-@Client.on_message(filters.voice_chat_ended)
+@Client.on_message(filters.group)
 async def voice_chat_ended(_, message: Message):
+    # Some Telegram service messages indicate a voice chat ended event.
+    # Pyrogram may not expose a dedicated filter in this version, so check the message attribute.
+    if getattr(message, "voice_chat_ended", None) is None:
+        return
     try:
         remove(get_chat_id(message.chat))
     except Exception:

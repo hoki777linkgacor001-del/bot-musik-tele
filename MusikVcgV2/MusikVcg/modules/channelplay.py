@@ -42,7 +42,7 @@ chat_id = None
 
 
 @Client.on_message(
-    filters.command(["channelplaylist", "cplaylist"]) & filters.group & ~filters.edited
+    filters.command(["channelplaylist", "cplaylist"]) & filters.group
 )
 async def playlist(client, message):
     try:
@@ -116,7 +116,7 @@ def r_ply(type_):
 
 
 @Client.on_message(
-    filters.command(["channelcurrent", "ccurrent"]) & filters.group & ~filters.edited
+    filters.command(["channelcurrent", "ccurrent"]) & filters.group
 )
 async def ee(client, message):
     try:

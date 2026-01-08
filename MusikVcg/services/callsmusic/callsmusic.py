@@ -16,7 +16,12 @@
 
 from typing import Dict
 
-from pytgcalls import GroupCallFactory
+try:
+    from pytgcalls import GroupCallFactory
+    PYCALLS_AVAILABLE = True
+except Exception:
+    GroupCallFactory = None
+    PYCALLS_AVAILABLE = False
 
 from MusikVcg.services.callsmusic import client
 from MusikVcg.services.queues import queues
@@ -26,6 +31,9 @@ active_chats: Dict[int, Dict[str, bool]] = {}
 
 
 def init_instance(chat_id: int):
+    if not PYCALLS_AVAILABLE:
+        raise RuntimeError("pytgcalls is not installed; GroupCall functionality is unavailable")
+
     if chat_id not in instances:
         instances[chat_id] = GroupCallFactory(
             client, outgoing_audio_bitrate_kbit=320
